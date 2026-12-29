@@ -46,7 +46,7 @@ const fill=async(id,first)=>{const me=++turn,img=new Image();img.src=`img/${id}.
   $('full').src=img.src;$('full').alt=`Boca likera Soul ${by(id).n}`;if(calm){level(1);return}
   level(0,1,0);await pour(1,1700)};
 const hero=(id,first)=>{cur=id;const p=by(id);document.querySelector('.hero').style.setProperty('--tone',p.tone);
-  $('hname').textContent=p.n;$('hdesc').textContent=p.d;$('hprice').innerHTML=`${eur(p.p[0])}<small>${SZ[0]}, ${p.abv} % vol</small>`;
+  $('hname').textContent=p.n;$('hdesc').textContent=p.d;
   for(const b of $('pick').children)b.setAttribute('aria-pressed',b.dataset.id===id);
   if(!first){const [a,b]=$('bg').children,on=a.classList.contains('on')?a:b,off=on===a?b:a;off.src=`img/foto-${id}.webp?v=4`;off.decode().catch(()=>{}).then(()=>{if(cur===id){on.classList.remove('on');off.classList.add('on')}})}
   fill(id,first)};
@@ -56,8 +56,16 @@ if(!calm&&matchMedia('(hover:hover)').matches){const h=document.querySelector('.
   h.addEventListener('pointerleave',()=>$('tilt').style.transform='')}
 $('tilt').onclick=()=>{if(!calm)fill(cur)};
 $('pick').innerHTML=P.map(p=>`<button data-id="${p.id}">${p.n}</button>`).join('');
-$('pick').onclick=e=>{const b=e.target.closest('button');if(b&&b.dataset.id!==cur)hero(b.dataset.id)};
-$('hadd').onclick=()=>add(cur,0,$('full'));$('hmore').onclick=()=>info(cur);
+/* okusi se sami mijenjaju; ručni odabir ili gumb to zaustavi. Trajanje je u soul.css (animation:next) */
+const box=document.querySelector('.hero'),after=()=>P[(P.findIndex(p=>p.id===cur)+1)%P.length].id;
+const warm=()=>{const n=after();new Image().src=`img/${n}.webp?v=4`;new Image().src=`img/foto-${n}.webp?v=4`};
+const auto=on=>{box.classList.toggle('auto',on);$('pause').setAttribute('aria-label',on?'Zaustavi izmjenu okusa':'Pokreni izmjenu okusa');if(on)warm()};
+$('pick').onanimationend=()=>{hero(after());warm()};
+$('pause').onclick=()=>auto(!box.classList.contains('auto'));
+$('pick').onclick=e=>{const b=e.target.closest('button');if(!b)return;auto(false);if(b.dataset.id!==cur)hero(b.dataset.id)};
+new IntersectionObserver(([e])=>box.classList.toggle('away',!e.isIntersecting),{threshold:.35}).observe(box);
+if(calm)$('pause').hidden=true;else auto(true);
+$('hmore').onclick=()=>info(cur);
 refill=()=>fill(cur,true);hero('visnja',true);
 }
 
