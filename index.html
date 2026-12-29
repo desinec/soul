@@ -25,249 +25,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400..600&family=Jost:wght@400;500;600&display=swap">
-<style>
-:root{color-scheme:light;--navy:#0a1428;--navy2:#1b2a47;--black:#000;--white:#fff;--soft:#bcc4d2;--mute:#545c6b;
-  --display:"Bodoni Moda",Didot,"Bodoni MT",serif;--text:Jost,"Century Gothic","Segoe UI",sans-serif;--pad:clamp(20px,5vw,72px)}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:76px}
-body{margin:0;background:var(--white);color:var(--navy);font:400 18px/1.6 var(--text);overflow-x:clip}
-h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}
-ul,ol{list-style:none}
-h2,h3,.name{font-family:var(--display);font-weight:400;line-height:1.08;text-wrap:balance}
-/* deblje tanke crte da se naslovi lakše čitaju */
-h2,.logo{font-variation-settings:"opsz" 18}h3,.card,.mix .name{font-variation-settings:"opsz" 11}h2.name{font-variation-settings:"opsz" 36}
-h2{font-size:clamp(34px,4.4vw,56px)}
-h3{font-size:clamp(26px,2.5vw,34px)}
-button,input,textarea{font:inherit;color:inherit}
-button{cursor:pointer;background:none;border:0;padding:0}
-a{color:inherit}
-:focus-visible{outline:3px solid #7f9fdb;outline-offset:3px}
-svg{display:block}
-.wrap{max-width:1320px;margin-inline:auto;padding-inline:var(--pad)}
-.band{padding-block:clamp(72px,9vw,128px)}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:10px 26px;border-radius:3px;background:var(--navy);color:var(--white);font-weight:500;text-decoration:none;transition:background .2s,color .2s}
-.btn:hover{background:var(--navy2)}
-.btn[disabled]{opacity:.45;cursor:not-allowed}
-.btn.inv{background:var(--white);color:var(--navy)}
-.btn.inv:hover{background:var(--soft)}
-.link{min-height:44px;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px;font-weight:500}
-.link:hover{text-decoration-thickness:2px}
-
-/* header */
-header{position:sticky;top:0;z-index:20;background:var(--navy);color:var(--white)}
-header .wrap{display:flex;align-items:center;gap:clamp(16px,3vw,40px);min-height:72px}
-.logo{font:400 34px/1 var(--display);text-decoration:none;margin-right:auto}
-nav{display:flex;gap:clamp(16px,2.4vw,34px)}
-nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-weight:500}
-.menu{display:none}
-nav a:hover{text-decoration:underline;text-underline-offset:6px}
-.cartbtn{min-height:44px;padding:6px 18px;background:var(--white);color:var(--navy);border-radius:3px;font-weight:500;white-space:nowrap}
-
-/* hero */
-.hero{background:var(--navy);color:var(--white);position:relative;overflow:hidden}
-.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:min(calc(100svh - 72px),820px);grid-template-rows:1fr auto}
-.copy{align-self:center;padding-block:36px;position:relative;z-index:1}
-h1{font:400 clamp(18px,1.6vw,22px)/1.45 var(--text);color:var(--soft);max-width:24em}
-.name{font-size:clamp(80px,12.4vw,180px);line-height:1;letter-spacing:-.02em;margin:14px 0 .16em -.03em;white-space:nowrap}
-.copy .desc{max-width:29em}
-.buy{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;margin-top:28px}
-.price{font-size:22px;font-weight:500}
-.price small{font-size:16px;font-weight:500;color:var(--soft);margin-left:6px}
-.hero .bg{position:absolute;inset:0 0 0 34%;-webkit-mask-image:linear-gradient(90deg,#0000,#000 55%);mask-image:linear-gradient(90deg,#0000,#000 55%)}
-.hero .bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.06);transition:opacity .9s,transform 6s ease-out}
-.hero .bg img.on{opacity:.62;transform:none}
-.hero .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(#0a142800 55%,#0a1428 92%)}
-.stage{position:relative;z-index:2;min-height:460px;perspective:1100px}
-.tilt{position:absolute;inset:24px 0 26px;margin:auto;aspect-ratio:518/1100;height:calc(100% - 50px);transform-style:preserve-3d;transition:transform .25s ease-out;animation:land .8s ease-out both}
-.rock{position:absolute;inset:0}
-.rock img{position:absolute;inset:0;width:100%;height:100%}
-.ground{position:absolute;left:50%;bottom:14px;width:300px;height:26px;margin-left:-150px;border-radius:50%;background:radial-gradient(closest-side,#000c,#0000)}
-@keyframes land{from{transform:translateY(-20px);opacity:0}}
-img.bottle{object-fit:contain}
-.pick{grid-column:1/-1;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border-top:1px solid #ffffff40}
-.pick button{display:flex;align-items:center;gap:12px;min-height:76px;font-weight:500;color:var(--soft);border-top:3px solid transparent;margin-top:-2px}
-.pick button svg{width:18px;height:26px;flex:none}
-.pick button:hover{color:var(--white)}
-.pick button[aria-pressed=true]{color:var(--white);border-top-color:var(--white)}
-
-/* process */
-.intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 64px;align-items:end}
-.intro p{max-width:34em;color:var(--mute)}
-.make{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);margin-top:64px;align-items:center}
-.make img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:4px}
-.make li{padding:22px 0;border-top:1px solid #0a142840}
-.make li:last-child{border-bottom:1px solid #0a142840}
-.make h3{margin-bottom:6px}.make p{color:var(--mute)}
-
-/* shop */
-.shophead{display:flex;flex-wrap:wrap;gap:24px 48px;align-items:end;justify-content:space-between;padding-block:28px 40px}
-.filters{display:flex;flex-wrap:wrap;gap:8px}
-.filters button{min-height:46px;padding:6px 20px;border:1px solid var(--navy);border-radius:3px;font-weight:500}
-.filters button[aria-pressed=true]{background:var(--navy);color:var(--white)}
-.fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--navy);overflow:hidden}
-.field{--fg:var(--white);--sub:var(--soft);color:var(--fg);display:flex;flex-direction:column;box-shadow:0 0 0 1px #33405a}
-.pic{position:relative;overflow:hidden;display:grid;grid-template-rows:100%;place-items:center;width:100%;height:clamp(400px,36vw,520px)}
-.pic:focus-visible{outline-offset:-6px}
-.pic .foto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;clip-path:inset(100% 0 0);transition:clip-path .7s cubic-bezier(.3,.7,.2,1)}
-.field.live .foto,.pic:focus-visible .foto{clip-path:inset(0)}
-.pic .bottle{position:relative;width:auto;height:88%;scale:var(--s,.92);transform-origin:50% 100%;transition:scale .35s}
-.about{display:flex;flex-direction:column;flex:1;padding:26px clamp(20px,2.4vw,36px) 32px}
-.about .top{display:flex;align-items:baseline;justify-content:space-between;gap:16px}
-.about .act{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:auto}
-.about .link{align-self:flex-start;margin-top:10px;color:var(--soft)}
-.btn.out{min-height:46px;padding:8px 20px;background:none;color:var(--white);border:1px solid #ffffff80}
-.btn.out:hover{background:var(--white);color:var(--navy);border-color:var(--white)}
-.fly{position:fixed;z-index:60;pointer-events:none;object-fit:contain}
-.cartbtn.hit{animation:hit .45s}
-@keyframes hit{40%{transform:scale(1.08)}}
-.field p{color:var(--sub);margin:10px 0 22px}
-.size{display:flex;gap:6px}
-.size button{min-height:44px;padding:0 13px;border:1px solid currentColor;border-radius:3px;font-weight:500;opacity:.75}
-.size button[aria-pressed=true]{background:var(--fg);opacity:1;border-color:var(--fg)}
-.size button[aria-pressed=true] span{color:var(--navy)}
-
-/* gift */
-.gift{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:center}
-.gift .lead{color:var(--mute);margin:16px 0 26px;max-width:32em}
-.box{background:var(--navy);padding:clamp(14px,2vw,26px);border-radius:4px}
-.slots{background:var(--black);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px}
-.slot{position:relative;background:#111d35;aspect-ratio:1/2.5;display:grid;place-items:center;padding:8%;color:var(--soft);text-align:center;width:100%;font-size:16px}
-.slot .outline{grid-area:1/1;width:100%;height:100%;max-height:360px;fill:none;stroke:#5a6985;stroke-width:1;stroke-linecap:round}
-.slot span{grid-area:1/1;align-self:end;padding-bottom:4px}
-.slot .bottle{height:100%;width:100%;max-height:360px}
-.rm{position:absolute;top:8px;right:8px;width:44px;height:44px;display:grid;place-items:center}
-.rm::before{content:"";position:absolute;inset:6px;border-radius:50%;background:var(--white);transition:background .2s}
-.rm:hover::before{background:var(--soft)}
-.rm svg{position:relative;width:12px;height:12px;stroke:var(--navy);stroke-width:1.8;stroke-linecap:round}
-.slot.new .bottle{animation:land .5s ease-out}
-.card{background:var(--white);color:var(--navy);margin-top:clamp(14px,2vw,26px);padding:16px 20px;min-height:64px;font:400 22px/1.35 var(--display);overflow-wrap:anywhere}
-.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:22px}
-.opts button{display:flex;align-items:center;gap:10px;min-height:50px;padding:6px 14px;border:1px solid var(--navy);border-radius:3px;font-weight:500}
-.opts button:hover:not([disabled]){background:var(--navy);color:var(--white)}
-.opts button[disabled]{opacity:.4;cursor:not-allowed}
-.opts svg{width:14px;height:20px;flex:none}
-label{display:block;font-weight:500;margin-bottom:6px}
-input[type=text],input[type=email]{width:100%;min-height:52px;padding:8px 14px;border:1px solid var(--navy);border-radius:3px;background:var(--white);color:var(--navy)}
-.total .price small{color:var(--mute)}.total{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;margin-top:22px}
-
-/* cocktails */
-#kokteli{scroll-margin-top:32px}#kokteli .shophead{padding-top:0}#kokteli .shophead p{color:var(--mute);max-width:22em}
-.mix{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
-.mix button{position:relative;overflow:hidden;background:var(--black);color:var(--white);aspect-ratio:3/4;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:28px 20px;text-align:center}
-.mix img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
-.mix button::before{content:"";position:absolute;inset:45% 0 0;z-index:1;background:linear-gradient(#0000,#000d 80%)}
-.mix button:hover img{transform:scale(1.05)}
-.mix button>span{position:relative;z-index:1}
-.mix .name{font-size:clamp(30px,3vw,42px);margin:0;line-height:1.1;white-space:normal}
-
-/* faq + news */
-.faq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:32px 72px}
-details{border-top:1px solid #0a142840}
-details:last-child{border-bottom:1px solid #0a142840}
-summary{list-style:none;position:relative;cursor:pointer;padding:20px 40px 20px 0;font-weight:500}
-summary::-webkit-details-marker{display:none}
-summary::before,summary::after{content:"";position:absolute;right:6px;top:50%;width:15px;height:1px;background:currentColor;transition:transform .25s}
-summary::after{transform:rotate(90deg)}details[open]>summary::after{transform:none}
-details p{padding:0 0 22px;color:var(--mute);max-width:38em}
-.contact{background:var(--navy);color:var(--white)}
-.contact p{color:var(--soft);margin-top:16px;max-width:32em}
-.contact form{display:grid;gap:10px}.contact .filters{margin-bottom:10px}
-.f2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.contact .filters button{border-color:var(--soft)}
-.contact .filters button[aria-pressed=true]{background:var(--white);color:var(--navy)}
-textarea{width:100%;padding:12px 14px;border:1px solid var(--navy);border-radius:3px;background:var(--white);color:var(--navy);resize:vertical}
-.contact .cnt{margin:0;font-size:16px;text-align:right;max-width:none}
-.contact .btn{justify-self:start}.contact .status{margin-top:4px}
-.trap{position:absolute;left:-9999px}
-footer{background:var(--black);color:var(--white)}
-.news{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 72px;align-items:end;padding-block:84px}
-.news p{color:var(--soft);margin-top:12px}
-.news form div{display:flex;gap:8px}
-.news .btn{flex:none}
-.status{min-height:28px;margin-top:8px}
-.foot{display:flex;flex-wrap:wrap;gap:20px 48px;align-items:end;justify-content:space-between;padding-block:36px 44px;border-top:1px solid #ffffff33;color:var(--soft)}
-.foot .logo{font-size:64px;color:var(--white);margin:0}
-.foot ul{display:flex;flex-wrap:wrap;gap:6px 26px}
-.foot p{max-width:40em;font-size:16px}
-
-/* dialogs */
-dialog{border:0;padding:0;color:var(--navy);background:var(--white);max-width:none;max-height:none}
-dialog::backdrop{background:#000b}
-body:has(dialog[open]){overflow:hidden}
-.modal{width:min(880px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;border-radius:4px}
-.x{position:absolute;top:10px;right:12px;min-width:44px;min-height:44px;font-weight:500;padding-inline:8px;z-index:2;text-decoration:underline;text-underline-offset:4px}
-.two{display:grid;grid-template-columns:36% minmax(0,1fr)}
-.two>figure{background:var(--navy);display:grid;place-items:center;padding:28px;color:var(--white)}
-.two>figure{position:relative;overflow:hidden}
-.two>figure .foto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.two>figure .bottle{position:relative;width:100%;height:auto;max-height:480px;filter:drop-shadow(0 14px 22px #000a)}
-.two .x{z-index:3}
-.two>div{padding:56px clamp(20px,4vw,44px) 36px}
-.two p{margin:12px 0 20px;color:var(--mute)}
-.taste{display:grid;gap:10px;margin-bottom:22px}
-.taste div{display:grid;grid-template-columns:90px minmax(0,1fr);align-items:center;gap:14px}
-.taste b{height:6px;background:#0a142822;position:relative}
-.taste b::after{content:"";position:absolute;inset:0 auto 0 0;width:var(--v);background:var(--navy)}
-.facts{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 20px;margin-bottom:26px}
-.facts dt{color:var(--mute)}.facts dd{font-weight:500}
-.recipe li{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid #0a142826}
-.step{display:inline-flex;align-items:center;border:1px solid var(--navy);border-radius:3px}
-.step button{width:44px;height:44px;font-size:22px;line-height:1}
-.step output{min-width:28px;text-align:center;font-weight:500}
-#cart{margin:0 0 0 auto;height:100dvh;width:min(460px,100vw)}
-#cart>div{display:flex;flex-direction:column;height:100%;padding:28px clamp(18px,4vw,32px)}
-#cart[open]{animation:slide .32s cubic-bezier(.2,.8,.2,1)}
-@keyframes slide{from{transform:translateX(100%)}}
-.ship{margin:14px 0 6px;color:var(--mute)}
-.meter{height:6px;background:#0a142822}
-.meter i{display:block;height:100%;background:var(--navy);transition:width .3s}
-.items{flex:1;overflow:auto;margin-top:14px}
-.items li{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:14px;align-items:center;padding:16px 0;border-bottom:1px solid #0a142826}
-.items .bottle{width:44px;height:96px}
-.items small{display:block;color:var(--mute);font-size:16px;margin-bottom:8px}
-.sum{display:flex;justify-content:space-between;font-size:22px;font-weight:500;padding:18px 0 12px}
-#cart .btn{width:100%}
-#age{width:min(520px,calc(100vw - 32px));padding:48px clamp(24px,5vw,48px);text-align:center;border-radius:4px}
-#age .logo{font-size:60px;display:block;margin-bottom:22px}
-#age p{color:var(--mute);margin:12px 0 26px}
-#age .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.btn.ghost{background:none;border:1px solid var(--navy);color:var(--navy)}
-.btn.ghost:hover{background:#0a142812}
-
-@media(max-width:1080px){.fields{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:820px){
-  header .wrap{flex-wrap:wrap;gap:0 14px;padding-top:14px;align-content:flex-start}
-  .menu{display:block;min-height:44px;padding:6px 0 6px 6px;font-weight:500}
-  nav{display:none;order:3;width:100%;padding-bottom:14px}nav.open{display:grid;gap:0;margin-top:14px}nav a{min-height:50px;border-top:1px solid #ffffff26}
-  .hero .wrap{grid-template-columns:minmax(0,1fr);grid-template-rows:auto;min-height:0}
-  .copy{display:contents}
-  h1{padding-top:26px;grid-row:1}
-  .name{font-size:clamp(60px,20vw,150px);grid-row:2;margin:6px 0 0 -.04em}
-  .stage{grid-row:3;min-height:0;height:min(52svh,440px);margin-top:-34px}
-  .stage{margin-top:4px}.copy .desc{grid-row:4;padding-top:22px}.buy{grid-row:5;margin:20px 0 28px}
-  .pick{grid-row:6;grid-template-columns:repeat(3,minmax(0,1fr))}
-  .pick button{min-height:58px;font-size:16px;gap:9px}
-  .intro,.gift,.faq,.news{grid-template-columns:minmax(0,1fr)}
-  .make{grid-template-columns:minmax(0,1fr);margin-top:40px}.hero .bg{inset:0;-webkit-mask-image:linear-gradient(#0000,#000 40%);mask-image:linear-gradient(#0000,#000 40%)}.hero .bg img.on{opacity:.5}
-  .mix{grid-template-columns:minmax(0,1fr)}
-}
-@media(max-width:620px){
-  .fields{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:82%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
-  .field{scroll-snap-align:center}.pic{height:390px}
-  .slot{padding:44px 8% 10px}.slot span{display:none}.rm{top:0;right:0}
-  .opts{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .two{grid-template-columns:minmax(0,1fr)}
-  .two>figure{min-height:250px}.two>figure .bottle{max-height:220px}.two>div{padding-top:28px}
-  .two>figure{padding:18px}.two .x{color:var(--white);background:var(--navy);border-radius:3px}
-  .news form div{flex-direction:column}.f2{grid-template-columns:minmax(0,1fr)}
-}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
-</style>
+<link rel="stylesheet" href="soul.css?v=1">
 </head>
 <body>
 <header><div class="wrap">
   <a class="logo" href="#vrh">Soul</a>
-  <nav id="nav" aria-label="Glavni izbornik"><a href="#likeri">Likeri</a><a href="#izrada">Kako nastaju</a><a href="#poklon">Poklon kutija</a><a href="#kokteli">Kokteli</a><a href="#kontakt">Kontakt</a></nav>
+  <nav id="nav" aria-label="Glavni izbornik"><a href="trgovina.html">Trgovina</a><a href="#prica">Naša priča</a><a href="#kokteli">Kokteli</a><a href="#izrada">Kako nastaju</a><a href="#kontakt">Kontakt</a></nav>
   <button class="cartbtn" data-open="cart">Košarica (<span id="count">0</span>)</button>
   <button class="menu" id="menu" aria-expanded="false" aria-controls="nav">Izbornik</button>
 </div></header>
@@ -284,37 +47,30 @@ body:has(dialog[open]){overflow:hidden}
   <div class="pick" id="pick" role="group" aria-label="Odabir okusa"></div>
 </div></section>
 
+<section class="band" id="likeri"><div class="wrap doors">
+  <a href="trgovina.html"><div class="shelf"><img class="bottle" src="img/orah.webp?v=4" width="518" height="1100" loading="lazy" alt=""><img class="bottle" src="img/limun.webp?v=4" width="518" height="1100" loading="lazy" alt=""><img class="bottle" src="img/smokva.webp?v=4" width="518" height="1100" loading="lazy" alt=""></div>
+    <h2>Svi likeri</h2><p>Šest okusa u bocama od 0,5 i 0,7 l.</p><span class="btn">Otvori trgovinu</span></a>
+  <a href="trgovina.html#poklon"><div class="shelf kutija"><span><img class="bottle" src="img/visnja.webp?v=4" width="518" height="1100" loading="lazy" alt=""></span><span><img class="bottle" src="img/med.webp?v=4" width="518" height="1100" loading="lazy" alt=""></span><span><img class="bottle" src="img/bilje.webp?v=4" width="518" height="1100" loading="lazy" alt=""></span></div>
+    <h2>Poklon kutija</h2><p>Tri boce po izboru i poruka pisana rukom.</p><span class="btn">Složi kutiju</span></a>
+</div></section>
+
+<!-- Tekst je prijedlog. Podatke u uglatim zagradama zamijeniti pravima prije objave. -->
+<section class="story" id="prica"><div class="wrap"><div class="tell">
+  <h2>Soul znači duša</h2>
+  <p>Tako zovemo ono što u liker unese onaj tko ga radi: koje voće odabere, koliko dugo čeka i kad odluči da je gotov.</p>
+  <p>Radimo male serije od voća, oraha, meda i bilja. Kad se jedna berba rasproda, čekamo sljedeću.</p>
+  <dl><div><dt>Tko</dt><dd>[ime i prezime]</dd></div><div><dt>Gdje</dt><dd>[mjesto]</dd></div><div><dt>Od kada</dt><dd>[godina]</dd></div></dl>
+</div></div><img src="img/foto-orah.webp?v=4" loading="lazy" alt=""></section>
+<section id="kokteli"><div class="wrap shophead"><h2>Kokteli koje možete složiti doma</h2><p>Tri recepta s našim likerima. Količine se same računaju po broju čaša.</p></div><div class="mix" id="mix"></div></section>
+
 <section class="band" id="izrada"><div class="wrap">
   <div class="intro"><h2>Boja dolazi iz voća, i za nju treba vremena</h2><p>Ovako u staklenci nastaje liker od višnje. Ništa ne ubrzavamo i ne dodajemo bojila, pa svaka berba ispadne malo drugačija.</p></div>
   <div class="make"><img src="img/foto-visnja.webp?v=4" width="1100" height="1240" loading="lazy" alt="Tamne višnje s peteljkama">
   <ol><li><h3>Prvi dan</h3><p>Višnje beremo ručno i isti dan stavljamo u alkohol.</p></li><li><h3>Dva tjedna</h3><p>Staklenke stoje na suncu i svaki dan ih okrenemo.</p></li><li><h3>Šest tjedana</h3><p>Voće vadimo, a liker sladimo i miješamo sa začinima.</p></li><li><h3>Četiri mjeseca</h3><p>Kad se okusi smire, filtriramo i punimo boce.</p></li></ol></div>
 </div></section>
 
-<section id="likeri">
-  <div class="wrap shophead"><h2>Svi likeri</h2><div class="filters" id="filters" role="group" aria-label="Filtriraj likere"></div></div>
-  <div class="fields" id="fields"></div>
-</section>
-
-<section class="band" id="poklon"><div class="wrap gift">
-  <div class="box"><div class="slots" id="slots"></div><p class="card" id="cardtext"></p></div>
-  <div><h2>Složite poklon kutiju</h2><p class="lead">Odaberite tri boce od 0,5 l i napišite poruku. Rukom je prepisujemo na karticu.</p>
-    <div class="opts" id="opts"></div>
-    <label for="msg">Poruka na kartici</label><input type="text" id="msg" maxlength="90" placeholder="Sretan rođendan, Ana!">
-    <div class="total"><span class="price" id="gprice"></span><button class="btn" id="gadd">Dodaj kutiju u košaricu</button></div>
-  </div>
-</div></section>
-
-<section id="kokteli"><div class="wrap shophead"><h2>Kokteli koje možete složiti doma</h2><p>Tri recepta s našim likerima. Količine se same računaju po broju čaša.</p></div><div class="mix" id="mix"></div></section>
-
-<section class="band"><div class="wrap faq"><h2>Prije narudžbe</h2><div>
-  <details open><summary>Koliko traje dostava?</summary><p>Dva do tri radna dana u Hrvatskoj. Dostava je 5 €, a za narudžbe iznad 60 € besplatna.</p></details>
-  <details><summary>Što ako boca stigne razbijena?</summary><p>Pošaljite nam fotografiju paketa u roku od 48 sati i šaljemo novu bocu bez naplate.</p></details>
-  <details><summary>Provjeravate li dob pri dostavi?</summary><p>Da. Alkohol predajemo samo punoljetnim osobama, pa dostavljač može zatražiti osobnu iskaznicu.</p></details>
-  <details><summary>Koliko dugo liker traje nakon otvaranja?</summary><p>Oko godinu dana na hladnom i tamnom mjestu. Limun držite u hladnjaku.</p></details>
-</div></div></section>
-
 <section class="band contact" id="kontakt"><div class="wrap faq"><div><h2>Pišite nam</h2><p>Pitanje o narudžbi, veća količina za lokal ili pokloni za tvrtku? Pošaljite poruku i javit ćemo vam se na e-mail ili telefon.</p></div>
-  <div><form id="cform" autocomplete="on">
+  <div><form id="cform" autocomplete="on"><p class="off" id="c-off" hidden>Obrazac još nije spojen, pa se poruke zasad ne mogu poslati.</p>
     <div class="f2"><div><label for="c-ime">Ime i prezime</label><input type="text" id="c-ime" required autocomplete="name" maxlength="120"></div><div><label for="c-kontakt">E-mail ili telefon</label><input type="text" id="c-kontakt" required maxlength="120"></div></div>
     <label for="c-tema">Tema (nije obavezno)</label><input type="text" id="c-tema" maxlength="120">
     <div class="filters" id="c-topics" role="group" aria-label="Brzi odabir teme"><button type="button">Narudžba</button><button type="button">Kafići i restorani</button><button type="button">Pokloni za tvrtke</button><button type="button">Suradnja</button></div>
@@ -328,166 +84,10 @@ body:has(dialog[open]){overflow:hidden}
 <footer><div class="wrap">
   <div class="news"><div><h2>Javimo vam kad stigne nova berba</h2><p>Nekoliko poruka godišnje: novi okusi, male serije i recepti.</p></div>
     <form id="news" novalidate><label for="mail">E-mail adresa</label><div><input type="email" id="mail" autocomplete="email" placeholder="ime@primjer.hr"><button class="btn inv">Prijavi me</button></div><p class="status" id="nstat" role="status"></p></form></div>
-  <div class="foot"><a class="logo" href="#vrh">Soul</a><ul><li><a href="#likeri">Likeri</a></li><li><a href="#izrada">Kako nastaju</a></li><li><a href="#poklon">Poklon kutija</a></li><li><a href="#kokteli">Kokteli</a></li><li><a href="#kontakt">Kontakt</a></li></ul>
+  <div class="foot"><a class="logo" href="#vrh">Soul</a><ul><li><a href="trgovina.html">Trgovina</a></li><li><a href="trgovina.html#poklon">Poklon kutija</a></li><li><a href="#prica">Naša priča</a></li><li><a href="#kokteli">Kokteli</a></li><li><a href="#izrada">Kako nastaju</a></li><li><a href="#kontakt">Kontakt</a></li></ul>
   <p>Uživajte odgovorno. Prodaja mlađima od 18 godina nije dopuštena. Prototip: okusi, cijene, opisi i uvjeti dostave su ogledni, a boce na slikama su prikaz budućeg proizvoda.</p></div>
 </div></footer>
 
-<dialog id="age" aria-labelledby="ageh"><div id="agebody"><span class="logo">Soul</span><h2 id="ageh">Imate li 18 godina?</h2><p>Prodajemo alkoholna pića, pa vas to moramo pitati.</p><div class="row"><button class="btn" id="yes">Da, imam</button><button class="btn ghost" id="no">Ne, nemam</button></div></div></dialog>
-<dialog id="info" class="modal" aria-label="Detalji"><div id="infobody"></div></dialog>
-<dialog id="cart" aria-labelledby="carth"><div><h2 id="carth" style="font-size:36px">Košarica</h2><button class="x" data-close>Zatvori</button><p class="ship" id="ship"></p><div class="meter"><i id="meter"></i></div><ul class="items" id="items"></ul><div class="sum"><span>Ukupno</span><span id="sum"></span></div><button class="btn" id="pay">Nastavi na plaćanje</button><p class="status" id="paystat" role="status"></p></div></dialog>
-
-<script>
-{
-const $=id=>document.getElementById(id), calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const eur=n=>n.toFixed(2).replace('.',',')+' €';
-const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-
-/* ---- Podaci: ovdje se mijenjaju proizvodi, cijene i recepti ---- */
-const P=[
- {id:'visnja',n:'Višnja',g:'voce',abv:25,p:[21,28],c:['#3a0610','#8e1b2e','#6b1020'],d:'Zrele višnje odležane s malo cimeta i klinčića. Slatko, pa ugodno trpko.',t:[70,25,45],s:'Ohlađeno, na 10 do 12 °C',a:'Nema',u:'Uz tamnu čokoladu'},
- {id:'orah',n:'Orah',g:'orah',abv:28,p:[23,31],c:['#1a0d06','#5f3a20','#3d2212'],d:'Zeleni orasi ubrani u lipnju, s vanilijom i korom naranče. Taman i zaokružen.',t:[50,60,60],s:'Sobna temperatura',a:'Orašasti plodovi',u:'Uz zrele sireve i kavu'},
- {id:'med',n:'Med',g:'orah',abv:30,p:[23,31],c:['#7a4a10','#c98a34','#a96f20'],d:'Cvjetni med otopljen u rakiji lozi. Mekan na početku, topao na kraju.',t:[85,10,65],s:'Ohlađeno ili kuhano zimi',a:'Nema',u:'Uz orahnjaču i suhe smokve'},
- {id:'limun',n:'Limun',g:'voce',abv:27,p:[21,28],c:['#a8954a','#e6d68c','#cfbc66'],d:'Samo tanko oguljena kora, bez bijelog dijela, zato nije gorak.',t:[75,20,50],s:'Iz zamrzivača, u hladnoj čašici',a:'Nema',u:'Nakon ribe'},
- {id:'smokva',n:'Smokva',g:'voce',abv:24,p:[23,31],c:['#26101f','#6b3450','#472036'],d:'Suhe smokve i list smokve. Gusto, s okusom karamele i malo zelenila.',t:[80,15,40],s:'Na 12 do 14 °C',a:'Nema',u:'Uz pršut i kozji sir'},
- {id:'bilje',n:'Bilje',g:'bilje',abv:35,p:[25,34],c:['#3c401c','#8c8d4c','#666a32'],d:'Kadulja, ružmarin, komorač i pelin. Najsuši i najjači od svih šest.',t:[30,75,80],s:'Na 8 do 10 °C',a:'Nema',u:'Nakon obilnog ručka'}];
-const by=id=>P.find(p=>p.id===id), SZ=['0,5 l','0,7 l'];
-const G=[['svi','Svi'],['voce','Voćni'],['orah','Orah i med'],['bilje','Biljni']];
-const R=[
- {n:'Višnja spritz',liq:'visnja',i:[['Soul Višnja',50,'ml'],['Pjenušac',90,'ml'],['Mineralna voda',30,'ml'],['Grančica ribiza i menta',1,'kom']],h:'Čašu napunite ledom. Ulijte liker, zatim pjenušac i mineralnu. Jednom promiješajte i ukrasite ribizom i mentom.'},
- {n:'Orah old fashioned',liq:'orah',i:[['Soul Orah',30,'ml'],['Bourbon',45,'ml'],['Angostura',2,'kapi'],['Kora naranče',1,'kom']],h:'Promiješajte s ledom 30 sekundi. Procijedite preko jedne velike kocke leda i iznad čaše iscijedite koru naranče.'},
- {n:'Limun i marakuja',liq:'limun',i:[['Soul Limun',45,'ml'],['Gin',30,'ml'],['Pulpa marakuje',30,'ml'],['Listovi mente',4,'kom'],['Kriška limete',1,'kom']],h:'Protresite liker, gin i marakuju s ledom. Mentu stavite na dno čaše, procijedite piće preko nje i na rub stavite limetu.'}];
-const FREE=60, BOX=5;
-/* Link Google skripte (apps-script/obrasci.gs), završava na /exec. Dok je prazan, obrazac ne šalje poruke. */
-const FORM_URL='';
-
-/* ---- Fotografije (img/) ---- */
-const bottle=id=>`<img class="bottle" src="img/${id}.webp?v=4" width="518" height="1100" loading="lazy" alt="Boca likera Soul ${by(id).n}">`;
-const foto=id=>`<img class="foto" src="img/foto-${id}.webp?v=4" loading="lazy" alt="">`;
-const drop=p=>`<svg viewBox="0 0 18 26" aria-hidden="true"><path d="M9 1C12 9 17 12 17 17.5A8 8 0 0 1 1 17.5C1 12 6 9 9 1Z" fill="${p.c[1]}" stroke="#fff" stroke-opacity=".5"/></svg>`;
-
-/* ---- Prvi ekran ---- */
-let cur='visnja',raf=0,lvl=1,turn=0;
-/* razina likera u boci: 0 prazna, 1 puna, rub je val koji se smiruje */
-const level=(k,amp,t)=>{lvl=k;const y=98-81*k;if(k>=1){$('full').style.clipPath='none';return}
-  let d='';for(let i=0;i<=24;i++)d+=`${(i/24*100).toFixed(1)}% ${(y+amp*Math.sin(i*.62+t*.011)+amp*.5*Math.sin(i*1.1-t*.007)).toFixed(2)}%,`;
-  $('full').style.clipPath=`polygon(${d}100% 100%,0 100%)`};
-const pour=(to,ms)=>new Promise(ok=>{cancelAnimationFrame(raf);const from=Math.min(lvl,.9999),t0=performance.now();
-  const f=t=>{const k=Math.min(1,Math.max(0,(t-t0)/ms)),e=k<.5?2*k*k:1-(2-2*k)**2/2;level(from+(to-from)*e,1.5*(1-k*.8),t);if(k<1)raf=requestAnimationFrame(f);else ok()};raf=requestAnimationFrame(f)});
-const fill=async(id,first)=>{const me=++turn,img=new Image();img.src=`img/${id}.webp?v=4`;
-  if(!calm&&!first)await pour(0,380);await img.decode().catch(()=>{});if(me!==turn)return;
-  $('full').src=img.src;$('full').alt=`Boca likera Soul ${by(id).n}`;if(calm){level(1);return}
-  level(0,1,0);await pour(1,1700)};
-const hero=(id,first)=>{cur=id;const p=by(id);
-  $('hname').textContent=p.n;$('hdesc').textContent=p.d;$('hprice').innerHTML=`${eur(p.p[0])}<small>${SZ[0]}, ${p.abv} % vol</small>`;
-  for(const b of $('pick').children)b.setAttribute('aria-pressed',b.dataset.id===id);
-  if(!first){const [a,b]=$('bg').children,on=a.classList.contains('on')?a:b,off=on===a?b:a;off.src=`img/foto-${id}.webp?v=4`;off.decode().catch(()=>{}).then(()=>{if(cur===id){on.classList.remove('on');off.classList.add('on')}})}
-  fill(id,first)};
-/* boca lagano prati miš, a klik je ponovno natoči */
-if(!calm&&matchMedia('(hover:hover)').matches){const h=document.querySelector('.hero');
-  h.addEventListener('pointermove',e=>{const b=h.getBoundingClientRect();$('tilt').style.animation='none';$('tilt').style.transform=`rotateY(${((e.clientX-b.left)/b.width-.5)*9}deg) rotateX(${(.5-(e.clientY-b.top)/b.height)*4}deg)`});
-  h.addEventListener('pointerleave',()=>$('tilt').style.transform='')}
-$('tilt').onclick=()=>{if(!calm)fill(cur)};
-$('pick').innerHTML=P.map(p=>`<button data-id="${p.id}">${drop(p)}${p.n}</button>`).join('');
-$('pick').onclick=e=>{const b=e.target.closest('button');if(b&&b.dataset.id!==cur)hero(b.dataset.id)};
-$('hadd').onclick=()=>add(cur,0,$('full'));$('hmore').onclick=()=>info(cur);
-
-/* ---- Trgovina ---- */
-let filt='svi';const size=Object.fromEntries(P.map(p=>[p.id,0]));
-const hover=matchMedia('(hover:hover)').matches;
-/* fotografija sastojka: na računalu na prijelaz mišem, na mobitelu kad je boca u sredini ekrana */
-const mid=new IntersectionObserver(l=>l.forEach(e=>e.target.classList.toggle('live',e.isIntersecting)),{rootMargin:'-35% -45% -35% -45%'});
-const shop=()=>{
-  $('filters').innerHTML=G.map(([k,n])=>`<button data-f="${k}" aria-pressed="${k===filt}">${n}</button>`).join('');
-  $('fields').innerHTML=P.filter(p=>filt==='svi'||p.g===filt).map(p=>`<article class="field"><button class="pic" data-info="${p.id}" aria-label="Više o likeru ${p.n}" style="--s:${size[p.id]?1:.92}">${foto(p.id)}${bottle(p.id)}</button><div class="about"><div class="top"><h3>${p.n}</h3><span class="price">${eur(p.p[size[p.id]])}</span></div><p>${p.d}</p><div class="act"><div class="size" role="group" aria-label="Veličina boce">${SZ.map((s,j)=>`<button data-size="${p.id}" data-j="${j}" aria-pressed="${size[p.id]===j}"><span>${s}</span></button>`).join('')}</div><button class="btn out" data-add="${p.id}">Dodaj u košaricu</button></div><button class="link" data-info="${p.id}">Više o likeru</button></div></article>`).join('');
-  $('fields').scrollLeft=0;
-  if(!calm)for(const f of $('fields').children){if(hover){f.onpointerenter=()=>f.classList.add('live');f.onpointerleave=()=>f.classList.remove('live')}else mid.observe(f)}};
-$('filters').onclick=e=>{const b=e.target.closest('button');if(b){filt=b.dataset.f;shop();$('filters').querySelector(`[data-f=${filt}]`).focus()}};
-$('fields').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
-  if(d.size){size[d.size]=+d.j;const f=b.closest('.field');for(const x of b.parentNode.children)x.setAttribute('aria-pressed',x===b);f.querySelector('.price').textContent=eur(by(d.size).p[d.j]);f.querySelector('.pic').style.setProperty('--s',+d.j?1:.92)}
-  else if(d.add)add(d.add,size[d.add],b.closest('.field').querySelector('.bottle'));else if(d.info)info(d.info)};
-
-/* ---- Detalji ---- */
-const info=id=>{const p=by(id);$('infobody').innerHTML=`<div class="two"><button class="x" data-close>Zatvori</button><figure>${foto(id)}${bottle(id)}</figure><div><h2>${p.n}</h2><p>${p.d}</p><div class="taste">${['Slatko','Gorko','Jako'].map((n,i)=>`<div><span>${n}</span><b style="--v:${p.t[i]}%"></b></div>`).join('')}</div><dl class="facts"><dt>Alkohol</dt><dd>${p.abv} % vol</dd><dt>Posluživanje</dt><dd>${p.s}</dd><dt>Slaže se</dt><dd>${p.u}</dd><dt>Alergeni</dt><dd>${p.a}</dd></dl><button class="btn" data-buy="${id}">Dodaj ${SZ[0]} u košaricu, ${eur(p.p[0])}</button></div></div>`;$('info').showModal()};
-const glass=(r,c='')=>`<img class="${c}" src="img/koktel-${r.liq}.webp?v=4" width="780" height="1040" loading="lazy" alt="">`;
-$('mix').innerHTML=R.map((r,i)=>`<button data-r="${i}">${glass(r)}<span class="name">${r.n}</span><span class="link">Otvori recept</span></button>`).join('');
-let port=1;
-const recipe=i=>{const r=R[i];$('infobody').innerHTML=`<div class="two"><button class="x" data-close>Zatvori</button><figure>${glass(r,'foto')}</figure><div><h2>${r.n}</h2><p>Broj čaša <span class="step" style="margin-left:12px;color:var(--navy)"><button data-port="-1" data-i="${i}" aria-label="Jedna čaša manje">−</button><output>${port}</output><button data-port="1" data-i="${i}" aria-label="Jedna čaša više">+</button></span></p><ul class="recipe">${r.i.map(([n,q,u])=>`<li><span>${n}</span><strong>${q*port} ${u}</strong></li>`).join('')}</ul><p>${r.h}</p><button class="btn" data-buy="${r.liq}">Dodaj Soul ${by(r.liq).n} u košaricu</button></div></div>`};
-$('mix').onclick=e=>{const b=e.target.closest('button');if(b){port=1;recipe(b.dataset.r);$('info').showModal()}};
-$('infobody').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
-  if(d.port){port=Math.min(12,Math.max(1,port+ +d.port));recipe(d.i);$('infobody').querySelector(`[data-port="${d.port}"]`).focus()}
-  else if(d.buy){$('info').close();add(d.buy,0)}};
-
-/* ---- Spremanje u pregledniku ---- */
-const load=(k,d)=>{try{return JSON.parse(localStorage.getItem('soul-'+k))??d}catch{return d}};
-const save=(k,v)=>{try{localStorage.setItem('soul-'+k,JSON.stringify(v))}catch{}};
-
-/* ---- Poklon kutija ---- */
-let box=load('box2',[]).filter(by);$('msg').value=load('msg','');
-const outline='<svg class="outline" viewBox="0 0 118 250" aria-hidden="true"><path d="M41 5h36v17H41zM43 22v48C43 82 10 84 10 124V226q0 10 10 10H98q10 0 10-10V124C108 84 75 82 75 70V22M59 150v24M47 162h24"/></svg>';
-const gift=fresh=>{
-  $('slots').innerHTML=[0,1,2].map(i=>box[i]?`<div class="slot ${fresh===true&&i===box.length-1?'new':''}">${bottle(box[i])}<button class="rm" data-i="${i}" aria-label="Makni ${by(box[i]).n} iz kutije" title="Makni iz kutije"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1 1 11 11M11 1 1 11"/></svg></button></div>`:`<div class="slot">${outline}${i===box.length?'<span>Odaberite okus</span>':''}</div>`).join('');
-  $('opts').innerHTML=P.map(p=>`<button data-id="${p.id}" ${box.length>2?'disabled':''}>${drop(p)}${p.n}</button>`).join('');
-  $('gprice').innerHTML=eur(box.reduce((s,id)=>s+by(id).p[0],BOX))+`<small>${box.length?`s kutijom od ${BOX} €`:'kutija, boce se dodaju'}</small>`;
-  const l=3-box.length;$('gadd').disabled=l>0;$('gadd').textContent=l?`Odaberite još ${l}`:'Dodaj kutiju u košaricu';
-  $('cardtext').textContent=$('msg').value||'Ovdje se ispisuje vaša poruka.';save('box2',box);save('msg',$('msg').value)};
-$('opts').onclick=e=>{const b=e.target.closest('button');if(b&&box.length<3){box.push(b.dataset.id);gift(true);(box.length>2?$('gadd'):$('opts').querySelector(`[data-id=${b.dataset.id}]`)).focus()}};
-$('slots').onclick=e=>{const b=e.target.closest('button');if(b){box.splice(b.dataset.i,1);gift();$('opts').firstChild.focus()}};
-$('msg').oninput=gift;
-$('gadd').onclick=()=>{cart.push({k:'box'+Date.now(),box:[...box],msg:$('msg').value,q:1});box=[];$('msg').value='';gift();draw();openCart()};
-
-/* ---- Košarica ---- */
-let cart=load('cart2',[]).filter(l=>l.box?l.box.every(by):by(l.id));
-const cost=l=>l.box?l.box.reduce((s,id)=>s+by(id).p[0],BOX):by(l.id).p[l.j];
-const openCart=()=>{$('paystat').textContent='';if(!$('cart').open)$('cart').showModal()};
-/* boca odleti u košaricu */
-const fly=async(id,from)=>{const a=from.getBoundingClientRect(),t=document.querySelector('.cartbtn'),b=t.getBoundingClientRect(),i=new Image();i.src=`img/${id}.webp?v=4`;i.alt='';i.className='fly';
-  i.style.cssText=`left:${a.left}px;top:${a.top}px;width:${a.width}px;height:${a.height}px`;document.body.append(i);
-  const x=b.left+b.width/2-a.left-a.width/2,y=b.top+b.height/2-a.top-a.height/2;
-  await i.animate([{transform:'none'},{transform:`translate(${x*.35}px,${y*.35-60}px) rotate(-14deg) scale(.7)`,offset:.45},{transform:`translate(${x}px,${y}px) rotate(20deg) scale(.08)`,opacity:.7}],{duration:720,easing:'cubic-bezier(.5,0,.4,1)'}).finished.catch(()=>{});
-  i.remove();t.classList.remove('hit');void t.offsetWidth;t.classList.add('hit')};
-const add=async(id,j,from)=>{const k=id+j,l=cart.find(x=>x.k===k);l?l.q++:cart.push({k,id,j,q:1});if(from&&!calm)await fly(id,from);draw();openCart()};
-const draw=()=>{const s=cart.reduce((a,l)=>a+cost(l)*l.q,0);save('cart2',cart);
-  $('count').textContent=cart.reduce((a,l)=>a+l.q,0);$('sum').textContent=eur(s);$('meter').style.width=Math.min(100,s/FREE*100)+'%';
-  $('ship').textContent=s>=FREE?'Dostava je besplatna.':`Još ${eur(FREE-s)} do besplatne dostave.`;$('pay').disabled=!cart.length;
-  $('items').innerHTML=cart.map((l,i)=>`<li>${bottle(l.box?l.box[0]:l.id)}<div><strong>${l.box?'Poklon kutija':by(l.id).n}</strong><small>${l.box?l.box.map(x=>by(x).n).join(', ')+(l.msg?`. „${esc(l.msg)}”`:''):SZ[l.j]}</small><span class="step"><button data-i="${i}" data-q="-1" aria-label="Smanji količinu">−</button><output>${l.q}</output><button data-i="${i}" data-q="1" aria-label="Povećaj količinu">+</button></span></div><strong>${eur(cost(l)*l.q)}</strong></li>`).join('')||'<li style="display:block">Košarica je prazna. Dodajte bocu ili složite poklon kutiju.</li>'};
-$('items').onclick=e=>{const b=e.target.closest('button');if(!b)return;const {i,q}=b.dataset;cart[i].q+=+q;if(cart[i].q<1)cart.splice(i,1);draw();($('items').querySelector(`[data-i="${i}"][data-q="${q}"]`)||$('cart').querySelector('[data-close]')).focus()};
-$('pay').onclick=()=>$('paystat').textContent='Ovo je prototip. Plaćanje još nije spojeno i ništa nije naručeno.';
-$('news').onsubmit=e=>{e.preventDefault();const ok=/^\S+@\S+\.\S+$/.test($('mail').value);$('nstat').textContent=ok?'Adresa je ispravna. Prijava još nije spojena jer je ovo prototip.':'Upišite cijelu adresu, npr. ime@primjer.hr.';if(!ok)$('mail').focus()};
-
-/* ---- Kontakt: šalje na Google skriptu (apps-script/obrasci.gs) ---- */
-const cs=$('c-stat'),tp=[...$('c-topics').children];
-const topics=()=>tp.forEach(b=>b.setAttribute('aria-pressed',$('c-tema').value.trim()===b.textContent));
-$('c-topics').onclick=e=>{const b=e.target.closest('button');if(b){$('c-tema').value=$('c-tema').value.trim()===b.textContent?'':b.textContent;topics()}};
-const count=()=>$('c-cnt').textContent=$('c-poruka').value.length+' / 1500';
-$('c-tema').oninput=topics;$('c-poruka').oninput=count;topics();
-$('cform').onsubmit=async e=>{e.preventDefault();const b=$('c-send');if(b.disabled||$('c-web').value)return;
-  if(!FORM_URL){cs.textContent='Obrazac još nije spojen na e-mail, pa poruka nije poslana.';return}
-  b.disabled=true;b.textContent='Šaljem…';cs.textContent='';const slow=setTimeout(()=>cs.textContent='Slanje još traje. Ne zatvarajte stranicu.',6000);
-  let sure=navigator.onLine===false,ok=false;
-  try{const r=await fetch(FORM_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({obrazac:'Poruka','Ime i prezime':$('c-ime').value.trim(),'Kontakt':$('c-kontakt').value.trim(),'Tema':$('c-tema').value.trim(),'Poruka':$('c-poruka').value.trim()})});
-    const j=await r.json();ok=j.success===true;sure=!ok}catch(x){console.error('Slanje poruke:',x)}
-  clearTimeout(slow);b.disabled=false;b.textContent='Pošalji poruku';
-  cs.textContent=ok?'':sure?'Poruka nije poslana. Provjerite vezu i pokušajte ponovno.':'Nismo dobili potvrdu, ali poruka je možda ipak stigla. Ako vam se ne javimo, pošaljite je ponovno.';
-  if(ok){$('cform').reset();topics();count();$('cform').hidden=true;$('c-done').hidden=false;$('c-done').focus()}};
-$('c-new').onclick=()=>{$('c-done').hidden=true;$('cform').hidden=false;$('c-ime').focus()};
-
-/* ---- Izbornik na mobitelu ---- */
-const menu=o=>{$('nav').classList.toggle('open',o);$('menu').setAttribute('aria-expanded',o);$('menu').textContent=o?'Zatvori':'Izbornik'};
-$('menu').onclick=()=>menu(!$('nav').classList.contains('open'));
-$('nav').onclick=e=>{if(e.target.closest('a'))menu(false)};
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('nav').classList.contains('open')){menu(false);$('menu').focus()}});
-
-/* ---- Prozori i provjera dobi ---- */
-document.addEventListener('click',e=>{if(e.target.closest('[data-open=cart]'))openCart();if(e.target.closest('[data-close]'))e.target.closest('dialog').close();if(e.target===$('info')||e.target===$('cart'))e.target.close()});
-$('age').addEventListener('cancel',e=>e.preventDefault());
-$('age').addEventListener('close',()=>{if(!load('age',0)&&!aged)$('age').showModal()});
-let aged=false;
-$('yes').onclick=()=>{aged=true;save('age',1);$('age').close();fill(cur,true)};
-$('no').onclick=()=>{$('agebody').innerHTML='<span class="logo">Soul</span><h2>Vidimo se kad napunite 18</h2><p style="margin-bottom:0">Do tada vam ne možemo prikazati ponudu.</p>'};
-
-shop();gift();draw();hero('visnja',true);
-if(!load('age',0))$('age').showModal();
-}
-</script>
+<script src="soul.js?v=1"></script>
 </body>
 </html>

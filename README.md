@@ -1,8 +1,15 @@
 # Soul
 
-Web stranica za likere Soul. Sve je u `index.html`, slike su u `img/`.
+Web stranica za likere Soul.
 
-Okusi, cijene i recepti mijenjaju se u `index.html`, u dijelu „Podaci".
+- `index.html`: početna
+- `trgovina.html`: likeri, poklon kutija i česta pitanja
+- `soul.css` i `soul.js`: izgled i kod za obje stranice
+- `img/`: slike
+
+Zaglavlje i podnožje su u obje `.html` datoteke, pa se izbornik mijenja na oba mjesta. Nakon promjene u `soul.css` ili `soul.js` povećajte broj u `?v=1` u obje datoteke da posjetitelji odmah dobiju novu verziju.
+
+Okusi, cijene i recepti mijenjaju se u `soul.js`, u dijelu „Podaci".
 
 ## Kontakt obrazac
 
@@ -12,7 +19,7 @@ Poruke šalje Google skripta na e-mail računa na kojem je postavljena.
 2. Umjesto postojećeg koda zalijepite sve iz `apps-script/obrasci.gs` i spremite.
 3. **Implementiraj > Nova implementacija > Web-aplikacija**. Izvrši kao: **Ja**. Pristup: **Svi**.
 4. Odobrite pristup i kopirajte link koji završava na `/exec`.
-5. U `index.html` upišite ga u `const FORM_URL='';`.
+5. U `soul.js` upišite ga u `const FORM_URL='';`.
 
 Nakon promjene skripte: **Implementiraj > Upravljanje implementacijama > olovka > Nova verzija**. Link ostaje isti.
 
