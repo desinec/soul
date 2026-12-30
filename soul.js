@@ -104,8 +104,16 @@ $('infobody').onclick=e=>{const b=e.target.closest('button');if(!b)return;const 
   else if(d.buy){$('info').close();add(d.buy,d.sized?size[d.buy]:0)}};
 
 /* ---- Spremanje u pregledniku ---- */
-const load=(k,d)=>{try{return JSON.parse(localStorage.getItem('soul-'+k))??d}catch{return d}};
-const save=(k,v)=>{try{localStorage.setItem('soul-'+k,JSON.stringify(v))}catch{}};
+/* Dob i poklon kutija vrijede za jedan posjet. Ulazak izvana (adresa, oznaka, druga stranica) briše ih,
+   a prelazak unutar stranice, i u novoj kartici, znači da je dob već potvrđena. */
+try{for(const k of ['age','box2','msg'])localStorage.removeItem('soul-'+k);
+  if(performance.getEntriesByType('navigation')[0]?.type==='navigate'){
+    if(document.referrer.startsWith(location.origin+'/'))sessionStorage.setItem('soul-age','1');
+    else for(const k of ['age','box2','msg'])sessionStorage.removeItem('soul-'+k)}}catch{}
+/* košarica ostaje i za sljedeći posjet */
+const where=k=>k==='cart2'?localStorage:sessionStorage;
+const load=(k,d)=>{try{return JSON.parse(where(k).getItem('soul-'+k))??d}catch{return d}};
+const save=(k,v)=>{try{where(k).setItem('soul-'+k,JSON.stringify(v))}catch{}};
 
 /* ---- Poklon kutija ---- */
 if($('slots')){
